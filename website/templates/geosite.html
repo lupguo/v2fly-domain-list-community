@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+{% block title %}geosite:{{ name }} - Domain List Community{% endblock %}
+
+{% block extra_css %}
+<style>
+    .detail-header {
+        margin-bottom: 24px;
+    }
+    .detail-header h1 {
+        font-size: 1.4rem;
+        margin-bottom: 4px;
+    }
+    .detail-header h1 .prefix { color: var(--text-dim); font-weight: 400; }
+    .detail-desc { color: var(--text-dim); margin-top: 8px; }
+
+    .section {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        margin-bottom: 16px;
+        overflow: hidden;
+    }
+    .section-title {
+        padding: 12px 16px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .section-body {
+        padding: 12px 16px;
+    }
+    .section-body.compact { padding: 8px 16px; }
+
+    .link-list { list-style: none; }
+    .link-list li {
+        padding: 4px 0;
+        font-size: 0.9rem;
+    }
+    .link-list li::before {
+        content: "→ ";
+        color: var(--text-dim);
+    }
+
+    .domain-list {
+        list-style: none;
+        font-family: 'SF Mono', 'Fira Code', monospace;
+        font-size: 0.85rem;
+        max-height: 500px;
+        overflow-y: auto;
+    }
+    .domain-list li {
+        padding: 3px 0;
+        border-bottom: 1px solid var(--border);
+    }
+    .domain-list li:last-child { border-bottom: none; }
+    .domain-prefix { color: var(--yellow); }
+    .domain-attr { color: var(--accent); font-size: 0.8rem; }
+
+    .comment-list {
+        list-style: none;
+        font-size: 0.85rem;
+        color: var(--text-dim);
+        font-style: italic;
+    }
+    .comment-list li { padding: 2px 0; }
+
+    .meta-badges {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 8px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="breadcrumb">
+    <a href="/">Categories</a> / <strong>{{ name }}</strong>
+</div>
+
+<div class="detail-header">
+    <h1><span class="prefix">geosite:</span>{{ name }}</h1>
+    <p class="detail-desc">{{ description }}</p>
+    <div class="meta-badges">
+        {% if parsed.includes %}
+        <span class="tag tag-accent">{{ parsed.includes|length }} includes</span>
+        {% endif %}
+        {% if parsed.domains %}
+        <span class="tag tag-green">{{ parsed.domains|length }} domains</span>
+        {% endif %}
+        {% if parsed.full %}
+        <span class="tag">{{ parsed.full|length }} full</span>
+        {% endif %}
+        {% if parsed.regexp %}
+        <span class="tag">{{ parsed.regexp|length }} regexp</span>
+        {% endif %}
+    </div>
+</div>
+
+{% if included_by %}
+<div class="section">
+    <div class="section-title">
+        Included by ({{ included_by|length }})
+    </div>
+    <div class="section-body compact">
+        <ul class="link-list">
+            {% for ref in included_by %}
+            <li><a href="/geosite/{{ ref }}">{{ ref }}</a></li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+{% endif %}
+
+{% if parsed.includes %}
+<div class="section">
+    <div class="section-title">
+        Includes ({{ parsed.includes|length }})
+    </div>
+    <div class="section-body compact">
+        <ul class="link-list">
+            {% for inc in parsed.includes %}
+            <li><a href="/geosite/{{ inc }}">{{ inc }}</a></li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+{% endif %}
+
+{% if parsed.domains or parsed.full or parsed.regexp %}
+<div class="section">
+    <div class="section-title">
+        Domains ({{ parsed.entry_count }})
+    </div>
+    <div class="section-body">
+        <ul class="domain-list">
+            {% for d in parsed.domains %}
+            <li>{{ d }}</li>
+            {% endfor %}
+            {% for d in parsed.full %}
+            <li><span class="domain-prefix">full:</span>{{ d }}</li>
+            {% endfor %}
+            {% for r in parsed.regexp %}
+            <li><span class="domain-prefix">regexp:</span>{{ r }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+{% endif %}
+
+{% if parsed.comments %}
+<div class="section">
+    <div class="section-title">
+        Comments ({{ parsed.comments|length }})
+    </div>
+    <div class="section-body">
+        <ul class="comment-list">
+            {% for c in parsed.comments %}
+            <li>{{ c }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

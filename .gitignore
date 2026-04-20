@@ -10,3 +10,16 @@
 # Exported plaintext lists.
 /*.txt
 /*.yml
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Claude Code local config
+.claude/
+
+# Playwright MCP cache
+.playwright-mcp/
+
+# Development screenshots
+*.png

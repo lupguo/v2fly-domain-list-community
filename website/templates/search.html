@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block title %}Search "{{ query }}" - Domain List Community{% endblock %}
+
+{% block extra_css %}
+<style>
+    .search-header {
+        margin-bottom: 24px;
+    }
+    .search-header h1 { font-size: 1.3rem; }
+    .search-header .query-text { color: var(--accent); }
+
+    .result-section {
+        margin-bottom: 24px;
+    }
+    .result-section h2 {
+        font-size: 1rem;
+        color: var(--text-dim);
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .result-item {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 12px 16px;
+        margin-bottom: 8px;
+        transition: border-color 0.2s;
+    }
+    .result-item:hover { border-color: var(--accent); }
+    .result-name {
+        font-weight: 600;
+        font-size: 0.95rem;
+    }
+    .result-desc {
+        font-size: 0.85rem;
+        color: var(--text-dim);
+        margin-top: 4px;
+    }
+    .result-matches {
+        margin-top: 6px;
+        font-family: 'SF Mono', 'Fira Code', monospace;
+        font-size: 0.8rem;
+        color: var(--text-dim);
+    }
+    .result-matches span { display: block; padding: 1px 0; }
+
+    .no-results {
+        text-align: center;
+        padding: 48px 0;
+        color: var(--text-dim);
+    }
+    .no-results p { margin-top: 8px; font-size: 0.9rem; }
+</style>
+{% endblock %}
+
+{% block content %}
+{% if query %}
+<div class="search-header">
+    <h1>Search results for "<span class="query-text">{{ query }}</span>"</h1>
+</div>
+
+{% if not results.file_matches and not results.content_matches %}
+<div class="no-results">
+    <h2>No results found</h2>
+    <p>Try a different keyword, e.g., "ai", "google", "ads", "vpn"</p>
+</div>
+{% endif %}
+
+{% if results.file_matches %}
+<div class="result-section">
+    <h2>File name matches ({{ results.file_matches|length }})</h2>
+    {% for item in results.file_matches %}
+    <a href="/geosite/{{ item.name }}" class="result-item" style="display: block; color: var(--text); text-decoration: none;">
+        <div class="result-name">
+            geosite:{{ item.name }}
+            {% if item.is_category %}<span class="tag tag-accent">category</span>{% endif %}
+        </div>
+        <div class="result-desc">{{ item.description }}</div>
+    </a>
+    {% endfor %}
+</div>
+{% endif %}
+
+{% if results.content_matches %}
+<div class="result-section">
+    <h2>Content matches ({{ results.content_matches|length }} files)</h2>
+    {% for item in results.content_matches %}
+    <a href="/geosite/{{ item.name }}" class="result-item" style="display: block; color: var(--text); text-decoration: none;">
+        <div class="result-name">geosite:{{ item.name }}</div>
+        <div class="result-desc">{{ item.description }}</div>
+        <div class="result-matches">
+            {% for m in item.matches %}
+            <span>{{ m }}</span>
+            {% endfor %}
+            {% if item.total > 5 %}
+            <span class="text-dim">... +{{ item.total - 5 }} more</span>
+            {% endif %}
+        </div>
+    </a>
+    {% endfor %}
+</div>
+{% endif %}
+
+{% else %}
+<div class="no-results">
+    <h2>Enter a search query</h2>
+    <p>Search for domains, services, or categories (e.g., "ai", "google", "ads")</p>
+</div>
+{% endif %}
+{% endblock %}

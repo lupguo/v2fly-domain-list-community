@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+{% block title %}Domain List Community - Browse Categories{% endblock %}
+
+{% block extra_css %}
+<style>
+    .hero {
+        text-align: center;
+        padding: 32px 0 24px;
+    }
+    .hero h1 { font-size: 1.6rem; margin-bottom: 8px; }
+    .hero p { color: var(--text-dim); font-size: 0.95rem; }
+
+    .filter-bar {
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+    .filter-input {
+        flex: 1;
+        max-width: 360px;
+        padding: 8px 14px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        background: var(--surface);
+        color: var(--text);
+        font-size: 0.9rem;
+        outline: none;
+    }
+    .filter-input:focus { border-color: var(--accent); }
+    .filter-count { color: var(--text-dim); font-size: 0.85rem; }
+
+    .card-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 16px;
+    }
+    .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 16px;
+        transition: border-color 0.2s, transform 0.15s;
+        cursor: pointer;
+        display: block;
+        color: var(--text);
+    }
+    .card:hover {
+        border-color: var(--accent);
+        transform: translateY(-2px);
+        text-decoration: none;
+        color: var(--text);
+    }
+    .card-name {
+        font-weight: 600;
+        font-size: 0.95rem;
+        margin-bottom: 6px;
+        color: var(--accent);
+    }
+    .card-desc {
+        font-size: 0.85rem;
+        color: var(--text-dim);
+        margin-bottom: 10px;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+    .card-meta {
+        display: flex;
+        gap: 8px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <h1>Domain List Community Browser</h1>
+    <p>Browse {{ stats.total_categories }} categories covering {{ stats.total_files }} geosite files and {{ stats.total_domains }} domain rules</p>
+</div>
+
+<div class="filter-bar">
+    <input class="filter-input" id="filter" type="text" placeholder="Filter categories..." autofocus>
+    <span class="filter-count" id="count">{{ categories|length }} categories</span>
+</div>
+
+<div class="card-grid" id="grid">
+    {% for cat in categories %}
+    <a class="card" href="/geosite/{{ cat.name }}" data-name="{{ cat.name }}">
+        <div class="card-name">{{ cat.name }}</div>
+        <div class="card-desc">{{ cat.description }}</div>
+        <div class="card-meta">
+            {% if cat.includes_count > 0 %}
+            <span class="tag tag-accent">{{ cat.includes_count }} includes</span>
+            {% endif %}
+            {% if cat.entry_count > 0 %}
+            <span class="tag tag-green">{{ cat.entry_count }} domains</span>
+            {% endif %}
+        </div>
+    </a>
+    {% endfor %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function() {
+    const input = document.getElementById('filter');
+    const grid = document.getElementById('grid');
+    const countEl = document.getElementById('count');
+    const cards = Array.from(grid.querySelectorAll('.card'));
+
+    input.addEventListener('input', function() {
+        const q = this.value.toLowerCase().trim();
+        let visible = 0;
+        cards.forEach(card => {
+            const name = card.dataset.name;
+            const desc = card.querySelector('.card-desc').textContent.toLowerCase();
+            const show = !q || name.includes(q) || desc.includes(q);
+            card.style.display = show ? '' : 'none';
+            if (show) visible++;
+        });
+        countEl.textContent = visible + ' categories';
+    });
+})();
+</script>
+{% endblock %}
