@@ -1,20 +1,22 @@
-include:blizzard
+include:activision-blizzard
 include:bluearchive
 include:bohemia
 include:curseforge
 include:cygames
 include:ea
 include:embark
-include:eneba
 include:epicgames
 include:escapefromtarkov
 include:faceit
 include:gaijin
+include:gamesplanet
 include:garena
 include:gog
 include:hoyoverse
+include:humblebundle
 # Dead include:illusion
 include:itchio
+include:konami
 include:lowiro
 include:modrinth
 include:nexon
@@ -50,9 +52,9 @@ dodi-repacks.download
 dodi-repacks.site
 fabricmc.net
 fanatical.com
+ficgs.com
 fitgirl-repacks.site
 game-repack.site
-humblebundle.com
 joinsquad.com
 loverslab.com
 minecraft.wiki

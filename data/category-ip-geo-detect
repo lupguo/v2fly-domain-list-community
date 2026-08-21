@@ -34,10 +34,12 @@ getipintel.net
 greip.io
 hackertarget.com
 httpbin.org
+i.pn
 icanhazip.com
 ident.me
 ifconfig.co
 ifconfig.es
+ifconfig.io
 ifconfig.me
 ip-adress.com
 ip-api.com
@@ -63,13 +65,16 @@ ipapi.co
 ipapi.com
 ipapi.is
 ipbase.com
+ipbot.com
 ipcalf.com
+ipcheck.ing
 ipchicken.com
 ipdata.co
 ipecho.net
 ipfind.io
 ipfinder.io
 ipgeolocation.io
+ipify.cn @cn
 ipify.org
 ipinfo.io
 iplark.com @cn
@@ -79,28 +84,36 @@ iplocate.io
 iplocation.com
 iplocation.io
 iplocation.net
+iplookup.it
 ipqualityscore.com
 ipquery.io
 ipregistry.co
 iproyal.com
+ipsimple.org
 ipstack.com
 ipverify.com
 ipw.cn @cn
+ipwho.is
 ipwhois.io
 ipxapi.com
 l2.io
 maxmind.com
 mon-ip.com
 monip.org
+my-ip.io
 my.ipinfo.app
 myexternalip.com
 myip.com
+myip.expert
+myip.link
 myip.ms
 myip.ru
 myip.wtf
 myipaddress.com
 myiplookup.com
 mylocation.org
+nodedata.io
+nossl.sh
 osint.sh
 proxycheck.io
 realip.cc
@@ -133,14 +146,24 @@ wtfismyip.com
 
 # Subdomains/internal api used for ip-geo-detect
 full:checkip.amazonaws.com
+full:checkip.dyndns.org
+full:checkip.dyn.com
+full:checkip.global.api.aws
+full:ip-check-perf.radar.cloudflare.com
+full:ip.comss.net
 full:ipv4-check-perf.radar.cloudflare.com
 full:ipv6-check-perf.radar.cloudflare.com
+full:myip.dnsomatic.com
+full:whatismyip.akamai.com
 geoip.noc.gov.ru
 ip.hetzner.com
 ip.mail.ru
 ip.nic.ru
+ip.pe.kr
 ip.tyk.nu
 ipgeo.vercel.app
 ipv4-internet.yandex.net
+ipv4.internet.yandex.net
 ipv6-internet.yandex.net
+ipv6.internet.yandex.net
 whois.pconline.com.cn @cn
